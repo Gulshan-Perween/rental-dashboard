@@ -10,6 +10,7 @@ import AllVehicles from "./pages/admin/AllVehicles";
 import OwnerVehicleForm from "./pages/owner/AddVehicle";
 import OwnerVehicles from "./pages/owner/OwnerVehicles";
 import AdminBookingsScreen from "./pages/admin/AdminBookingsScreen";
+import OwnerBookings from "./pages/owner/OwnerBookings";
 
 function App() {
   return (
@@ -83,6 +84,17 @@ function App() {
             </ProtectedRoute>
           }
         />
+
+        <Route
+          path="/owner/bookings"
+          element={
+            <ProtectedRoute role="OWNER">
+              <OwnerBookings />
+            </ProtectedRoute>
+          }
+        />
+
+
 
         <Route
           path="/manager"

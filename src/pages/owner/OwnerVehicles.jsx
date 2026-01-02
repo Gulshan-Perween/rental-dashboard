@@ -9,6 +9,7 @@ export default function OwnerVehicles() {
     try {
       // 🔑 Owner specific API (adjust if needed)
       const res = await api.get("/vehicles/owner");
+      console.log("owner",res.data);
       setVehicles(res.data.vehicles || res.data);
     } catch (err) {
       console.error("FETCH OWNER VEHICLES ERROR 👉", err.response?.data || err.message);
@@ -60,15 +61,15 @@ export default function OwnerVehicles() {
       </div>
 
       {/* Grid → 3 per row on desktop */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid  grid-cols-3 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {vehicles.map((v) => (
           <div
             key={v._id}
-            className="bg-white border rounded-lg shadow-sm hover:shadow-md transition"
+            className="bg-white border  rounded-lg shadow-sm hover:shadow-md transition"
           >
             {/* Image */}
             <img
-              src={v.imageUrl || "https://via.placeholder.com/400"}
+              src={v.images[0] || "https://via.placeholder.com/400"}
               onError={(e) => (e.target.src = "https://via.placeholder.com/400")}
               alt={v.name}
               className="h-44 w-full object-cover rounded-t-lg"

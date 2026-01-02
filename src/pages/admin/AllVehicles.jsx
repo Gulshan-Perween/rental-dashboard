@@ -5,11 +5,14 @@ export default function AllVehicles() {
   const [vehicles, setVehicles] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editing, setEditing] = useState(null);
+  console.log("vehicles", vehicles);
 
   const fetchVehicles = async () => {
     try {
       const res = await api.get("/vehicles");
+      console.log(res.data);
       setVehicles(res.data.vehicles || res.data);
+      // setVehicles(res);
     } catch (err) {
       alert("Failed to fetch vehicles");
     } finally {
@@ -46,10 +49,30 @@ export default function AllVehicles() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <p className="text-gray-600">Loading vehicles...</p>
+  <div className="space-y-6">
+    {/* Header */}
+    <div className="flex justify-between items-center">
+      <div>
+        <h1 className="text-2xl font-semibold text-gray-800">
+          All Vehicles
+        </h1>
+        <p className="text-sm text-gray-500">
+          Manage your vehicle inventory
+        </p>
       </div>
-    );
+
+      <div className="bg-white border px-4 py-2 rounded-lg text-sm">
+        Total: <span className="font-semibold">{vehicles.length}</span>
+      </div>
+    </div>
+
+    {/* Grid */}
+    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* cards */}
+    </div>
+  </div>
+);
+
   }
 
   return (
@@ -71,15 +94,16 @@ export default function AllVehicles() {
       </div>
 
       {/* GRID → DESKTOP = 3 */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 */}
+      <div className="flex flex-wrap gap-6 justify-center">
         {vehicles.map((v) => (
           <div
             key={v._id}
-            className="bg-white border rounded-lg shadow-sm hover:shadow-md transition"
+            className="bg-white border w-64 rounded-lg shadow-sm hover:shadow-md transition"
           >
             {/* Image */}
             <img
-              src={v.imageUrl || "https://via.placeholder.com/400"}
+              src={v.images || "https://via.placeholder.com/400"}
               onError={(e) =>
                 (e.target.src = "https://via.placeholder.com/400")
               }

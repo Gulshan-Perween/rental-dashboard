@@ -1,95 +1,5 @@
 
 
-// import { useState } from "react";
-// import api from "../../api/axios";
-
-// export default function AdminVehicleForm({ onClose, onSuccess }) {
-//   const [form, setForm] = useState({
-//     name: "",
-//     type: "CAR",
-//     brand: "",
-//     pricePerDay: "",
-//     imageUrl: "",
-//   });
-
-//   const submit = async () => {
-//     try {
-//       await api.post("/vehicles", {
-//         ...form,
-//         pricePerDay: Number(form.pricePerDay),
-//       });
-
-//       onSuccess();
-//       onClose();
-//     } catch (err) {
-//       alert("Failed to add vehicle");
-//     }
-//   };
-
-//   return (
-//     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center">
-//       <div className="bg-white p-6 rounded w-96">
-//         <h2 className="text-xl font-bold mb-4">Add Vehicle</h2>
-
-//         <input
-//           className="w-full mb-3 border p-2"
-//           placeholder="Vehicle Name"
-//           onChange={(e) => setForm({ ...form, name: e.target.value })}
-//         />
-
-//         <input
-//           className="w-full mb-3 border p-2"
-//           placeholder="Brand"
-//           onChange={(e) => setForm({ ...form, brand: e.target.value })}
-//         />
-
-//         <select
-//           className="w-full mb-3 border p-2"
-//           onChange={(e) => setForm({ ...form, type: e.target.value })}
-//         >
-//           <option value="CAR">Car</option>
-//           <option value="BIKE">Bike</option>
-//         </select>
-
-//         <input
-//           type="number"
-//           className="w-full mb-3 border p-2"
-//           placeholder="Price per day"
-//           onChange={(e) => setForm({ ...form, pricePerDay: e.target.value })}
-//         />
-
-//         {/* ✅ Image URL */}
-//         <input
-//           className="w-full mb-3 border p-2"
-//           placeholder="Image URL (https://...)"
-//           onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-//         />
-
-//         {/* ✅ Preview */}
-//         {form.imageUrl && (
-//           <img
-//             src={form.imageUrl}
-//             alt="Vehicle"
-//             className="w-full h-40 object-cover rounded mb-3"
-//           />
-//         )}
-
-//         <div className="flex justify-end gap-3">
-//           <button onClick={onClose} className="px-4 py-1 border rounded">
-//             Cancel
-//           </button>
-//           <button
-//             onClick={submit}
-//             className="px-4 py-1 bg-blue-600 text-white rounded"
-//           >
-//             Add
-//           </button>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
 import { useState } from "react";
 import api from "../../api/axios";
 
@@ -113,13 +23,15 @@ export default function AdminVehicleForm({ onClose, onSuccess }) {
 
   const submit = async () => {
     try {
-      await api.post("/vehicles", {
+     let data = await api.post("/vehicles", {
         name: form.name,
         brand: form.brand,
         type: form.type,
         city: form.city,
         pricePerDay: Number(form.pricePerDay),
-        images: form.imageUrl ? [form.imageUrl] : [],
+        // imageUrl: form.imageUrl ? [form.imageUrl] : [],
+        // form.imageUrl,
+        imageUrl: form.imageUrl, 
         description: form.description,
         fuelType: form.fuelType,
         transmission: form.transmission,
@@ -131,7 +43,7 @@ export default function AdminVehicleForm({ onClose, onSuccess }) {
           : [],
         pickupLocation: form.pickupLocation,
       });
-
+      console.log(data);  
       onSuccess?.();
       onClose?.();
     } catch (err) {
